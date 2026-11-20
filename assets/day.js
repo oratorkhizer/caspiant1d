@@ -3,7 +3,7 @@
   if (window.sigTrack) return;
   /* through a group domain on Vercel (a rewrite to Supabase): some networks block supabase.co,
      and this site is on GitHub Pages, which cannot proxy */
-  var URL_ = "https://www.caspianlabs.in/sbx/gjpbiiqkvzysmdpioexk/functions/v1/moment-event";
+  var URL_ = "https://gjpbiiqkvzysmdpioexk.supabase.co/functions/v1/moment-event";
   var sent = {};
   function vid(){ try{ var v=localStorage.getItem("sig-vid"); if(!v){ v=Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem("sig-vid",v);} return v; }catch(e){ return "anon"; } }
   window.sigTrack = function(site, ev, meta, repeat){
