@@ -9,6 +9,21 @@
   gtag('js', new Date());
   gtag('config', ID, { anonymize_ip: true });
 
+  // gtag.js (about 180 KB) loads on the first tap, scroll or key press, or a
+  // few seconds after the page has loaded, whichever comes first. Events sent
+  // before then wait in dataLayer and are delivered once it arrives.
+  var EVS = ['pointerdown', 'keydown', 'scroll', 'touchstart'], done = false;
+  function loadGA() {
+    if (done) return; done = true;
+    EVS.forEach(function (ev) { window.removeEventListener(ev, loadGA, { passive: true }); });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  EVS.forEach(function (ev) { window.addEventListener(ev, loadGA, { passive: true }); });
+  function later() { setTimeout(loadGA, 3500); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+
   function classify(a) {
     var h = (a.getAttribute('href') || '').toLowerCase();
     if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp.com') > -1) return 'whatsapp_click';

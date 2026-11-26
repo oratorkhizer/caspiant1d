@@ -1,3 +1,61 @@
+/* Self-hosted copies of the Google Fonts files (latin and latin-ext subsets,
+   same files and same font-display:swap), so the page no longer waits on a
+   stylesheet from another server before it can paint. */
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/instrument-serif-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/assets/fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/assets/fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @property --pos { syntax:'<percentage>'; inherits:true; initial-value:50%; }
 
 :root{
@@ -379,3 +437,10 @@ table.fees td:nth-child(2){white-space:nowrap; font-weight:600; color:var(--blue
 .hdr-nav a.on{color:var(--blue)}
 /* identity pass 3 */
 #book.cta{background:#F3EFE7!important;background-image:none!important;color:#12202F!important;border-top:1px solid #e3ddd1}#book.cta::before,#book.cta::after{display:none!important}#book.cta :is(h1,h2,h3,h4,p,li,span,strong,b,dt,dd,small,em,div):not(a):not(a *){color:#12202F!important}#book.cta h2 em,#book.cta h1 em{color:#D6336C!important}#book.cta a:not([class*=btn]){color:#0057A8!important}#book.cta .wrap div[class]{border-color:#e3ddd1!important}#book.cta .wrap div[class*=card],#book.cta .wrap div[class*=box],#book.cta .wrap div[class*=panel]{background:#fff!important}#faq details{border:0!important;border-left:3px solid transparent!important;padding-left:18px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0 0 4px!important}#faq details[open]{border-left-color:#D6336C!important;background:#FCF1F4!important}#faq details>summary{font-family:"Instrument Serif",Georgia,serif!important;font-size:1.32rem!important;font-weight:400!important;letter-spacing:0!important}
+
+/* Phones only: body text at least 15px so it is easy to read without zooming.
+   Desktop and tablet sizes are unchanged. */
+@media (max-width:760px){
+  .tiny, .trust li, .hn p, .pf figcaption p, .legal, .legal p, .foot-grid p, .refs, .refs li{font-size:15px}
+  p[style*="font-size:.8"]{font-size:15px !important}
+}

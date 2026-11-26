@@ -97,8 +97,27 @@
   // Sample the path once, in viewBox units, to place the moving dot.
   // The viewBox shows y 85..300 (215 units tall).
   var VB_Y = 85, VB_H = 215;
-  var LUT = [], len = line.getTotalLength();
-  for (var k = 0; k <= 400; k++) { var pt = line.getPointAtLength(len * k / 400); LUT.push([pt.x, pt.y]); }
+  // The path is plain absolute M + C commands, so the points are worked out
+  // straight from the curve maths (a few hundred multiplications). Asking the
+  // browser for 400 points with getPointAtLength took over 150 ms on a phone.
+  // Any other kind of path falls back to the old way.
+  var LUT = [], dd = line.getAttribute('d') || '';
+  if (/^\s*M[\d.\s,C-]+$/.test(dd)) {
+    var nums = dd.match(/-?\d*\.?\d+/g).map(Number);
+    var px = nums[0], py = nums[1];
+    LUT.push([px, py]);
+    for (var c = 2; c + 5 < nums.length; c += 6) {
+      var x1 = nums[c], y1 = nums[c + 1], x2 = nums[c + 2], y2 = nums[c + 3], x3 = nums[c + 4], y3 = nums[c + 5];
+      for (var q = 1; q <= 16; q++) {
+        var t = q / 16, u = 1 - t, a0 = u * u * u, a1 = 3 * u * u * t, a2 = 3 * u * t * t, a3 = t * t * t;
+        LUT.push([a0 * px + a1 * x1 + a2 * x2 + a3 * x3, a0 * py + a1 * y1 + a2 * y2 + a3 * y3]);
+      }
+      px = x3; py = y3;
+    }
+  } else {
+    var len = line.getTotalLength();
+    for (var k = 0; k <= 400; k++) { var pt = line.getPointAtLength(len * k / 400); LUT.push([pt.x, pt.y]); }
+  }
   function yAt(x) {
     for (var j = 1; j < LUT.length; j++) if (LUT[j][0] >= x) {
       var a = LUT[j - 1], b = LUT[j], t = (x - a[0]) / ((b[0] - a[0]) || 1);

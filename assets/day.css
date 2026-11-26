@@ -241,3 +241,8 @@
 /* Hidden closing link is not reachable by Tab until the closing frame shows. */
 .dw-live .dw-end{visibility:hidden; transition:opacity .45s ease, transform .45s ease, visibility 0s linear .45s}
 .dw-live.dw-done .dw-end{visibility:visible; transition-delay:0s}
+
+/* Phones only: closing line and chart note at least 15px for readability. */
+@media (max-width:760px){
+  .dw-end-s, .dw-note{font-size:15px}
+}
