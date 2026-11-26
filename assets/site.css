@@ -438,9 +438,9 @@ table.fees td:nth-child(2){white-space:nowrap; font-weight:600; color:var(--blue
 /* identity pass 3 */
 #book.cta{background:#F3EFE7!important;background-image:none!important;color:#12202F!important;border-top:1px solid #e3ddd1}#book.cta::before,#book.cta::after{display:none!important}#book.cta :is(h1,h2,h3,h4,p,li,span,strong,b,dt,dd,small,em,div):not(a):not(a *){color:#12202F!important}#book.cta h2 em,#book.cta h1 em{color:#D6336C!important}#book.cta a:not([class*=btn]){color:#0057A8!important}#book.cta .wrap div[class]{border-color:#e3ddd1!important}#book.cta .wrap div[class*=card],#book.cta .wrap div[class*=box],#book.cta .wrap div[class*=panel]{background:#fff!important}#faq details{border:0!important;border-left:3px solid transparent!important;padding-left:18px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:0 0 4px!important}#faq details[open]{border-left-color:#D6336C!important;background:#FCF1F4!important}#faq details>summary{font-family:"Instrument Serif",Georgia,serif!important;font-size:1.32rem!important;font-weight:400!important;letter-spacing:0!important}
 
-/* Phones only: body text at least 15px so it is easy to read without zooming.
-   Desktop and tablet sizes are unchanged. */
-@media (max-width:760px){
+/* Phones and tablets: body text at least 15px so it is easy to read without zooming.
+   Desktop sizes are unchanged. */
+@media (max-width:900px){
   .tiny, .trust li, .hn p, .pf figcaption p, .legal, .legal p, .foot-grid p, .refs, .refs li{font-size:15px}
   p[style*="font-size:.8"]{font-size:15px !important}
 }
