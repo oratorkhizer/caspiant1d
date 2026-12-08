@@ -444,3 +444,9 @@ table.fees td:nth-child(2){white-space:nowrap; font-weight:600; color:var(--blue
   .tiny, .trust li, .hn p, .pf figcaption p, .legal, .legal p, .foot-grid p, .refs, .refs li{font-size:15px}
   p[style*="font-size:.8"]{font-size:15px !important}
 }
+
+
+/* Premium pass, 8 Dec 2026: the five related guides sit on one row (no card left alone),
+   and section labels are sentence case instead of tracked capitals (registry rule 8). */
+@media (min-width:1000px){ .linkcards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))} }
+.eyebrow{text-transform:none; letter-spacing:0}
