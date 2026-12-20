@@ -40,6 +40,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="assets/site.webmanifest">
+<script src="/assets/consent.js" defer></script>
 <script src="/assets/track.js?v=2" defer></script>
 <script src="/assets/clarity.js?v=2" defer></script>
 <script src="/assets/day.js?v=6" defer></script>
@@ -50,6 +51,7 @@
 
 <link rel="stylesheet" href="/assets/site.css?v=4">
 <link rel="stylesheet" href="/assets/day.css?v=3">
+<style id="site-standards">/* readable text, skip link: NIC GIGW 3.0, 21 Dec 2026 */.std-skip{position:absolute;left:-9999px;top:0;z-index:100000;background:#fff;color:#12202f;padding:12px 18px;font-weight:600}.std-skip:focus{left:8px;top:8px}.std-choice{background:none;border:0;padding:4px 0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}@media print{.std-skip{display:none}}.bookcard{background:#12304d!important}.bookcard .btn-ghost{background:transparent!important}.note strong{color:#b3214f}.dw-t{color:#b3214f!important}.eyebrow[style*="amber"]{color:#b3214f!important}.ba-before .ba-tag{color:#7a4340!important}.updated{color:#5d6f81!important}footer p[style*="opacity"]{opacity:1!important;color:#a9bdd0}</style>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -544,7 +546,7 @@
     <h2 class="sec">What it costs,<br>and what it <em>doesn't</em> cover</h2>
     <p class="lede">This is the question every parent wants asked and almost nobody asks first. So let us go first. The monthly consumables, EMI and ways to pay less are on the <a href="/insulin-pump-cost-india/">insulin pump cost page</a>.</p>
 
-    <div class="tbl-wrap rv">
+    <div class="tbl-wrap rv" tabindex="0" role="region" aria-label="Table, scrolls sideways">
       <table>
         <caption class="tiny" style="text-align:left; padding:1.1rem 1.2rem 0; caption-side:top">Pump price as quoted at Caspian in September 2026; consumables at MRP. Prices change, so please ask us for a written quotation before you commit to anything.</caption>
         <thead><tr><th>Item</th><th>Indicative cost in India</th><th>What you should know</th></tr></thead>
@@ -572,7 +574,7 @@
   <div class="wrap">
     <span class="eyebrow">Side by side</span>
     <h2 class="sec">Pens and finger-pricks<br>versus a <em>closed loop</em></h2>
-    <div class="tbl-wrap rv">
+    <div class="tbl-wrap rv" tabindex="0" role="region" aria-label="Table, scrolls sideways">
       <table>
         <thead><tr><th style="width:26%">&nbsp;</th><th>Multiple daily injections</th><th class="col-hi">MiniMed&trade; 780G closed loop</th></tr></thead>
         <tbody>
@@ -792,7 +794,7 @@
       <p>Clinical figures quoted are drawn from the published literature and manufacturer real-world datasets referenced above, and generally refer to users on recommended settings (glucose target 100&nbsp;mg/dL, active insulin time 2 hours). Results in real-world use vary substantially between individuals, and nothing on this page should be read as a prediction of your child's outcome. Do not change insulin doses, start or stop any treatment on the basis of this page. Always consult your own doctor.</p>
       <p>Indian pricing figures are current as of August 2026 and are given in good faith for planning purposes. Medtronic India does not publish list prices, and prices change. Ask for a written quotation before making any financial decision.</p>
       <p>MiniMed&trade;, SmartGuard&trade;, Guardian&trade; and Simplera&trade; are trademarks of Medtronic. <a href="https://www.caspianhealthcare.in/" target="_blank" rel="noopener">Caspian Healthcare</a> is an independent medical practice and is not part of Medtronic. This page is not an official Medtronic communication.</p>
-      <p>This site uses Microsoft Clarity to understand how visitors use its pages, through clicks, scrolls and anonymised session replays. All text and form entries are masked, and no health information is collected. See the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft privacy statement</a>.</p>
+      <p id="cookies">If you say yes to the cookie question, this site uses Microsoft Clarity and Google Analytics to understand how visitors use its pages, through page counts, clicks, scrolls and anonymised session replays. Nothing starts before you say yes. All text and form entries are masked, and no health information is collected. See the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft privacy statement</a>. <button type="button" class="std-choice" data-cookie-choices>Change my cookie choice</button>.</p>
       <p style="margin-top:1.4rem">&copy; 2026 <a href="https://www.caspianhealthcare.in/" target="_blank" rel="noopener">Caspian Healthcare</a>, Hyderabad. All rights reserved. &middot; In an emergency, call your doctor or attend the nearest hospital immediately.</p>
       <p style="margin-top:.6rem;font-size:.85em;opacity:.7">Website by <a href="https://caspianstudio.in/" target="_blank" rel="noopener">Caspian Studio</a></p>
     </div>

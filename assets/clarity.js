@@ -4,7 +4,9 @@
    are no forms, logins or report tools here. */
 (function () {
   if (window.clarity) return;
-  function load() {
+  /* 21 December 2026: only after a yes to the cookie question (consent.js). */
+  function load() { if (window.siteConsent) window.siteConsent(begin); }
+  function begin() {
     if (window.clarity) return;
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };

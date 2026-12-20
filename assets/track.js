@@ -16,9 +16,12 @@
   function loadGA() {
     if (done) return; done = true;
     EVS.forEach(function (ev) { window.removeEventListener(ev, loadGA, { passive: true }); });
-    var s = document.createElement('script'); s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-    document.head.appendChild(s);
+    if (!window.siteConsent) return; // 21 December 2026: Google Analytics waits for a yes
+    window.siteConsent(function () {
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+      document.head.appendChild(s);
+    });
   }
   EVS.forEach(function (ev) { window.addEventListener(ev, loadGA, { passive: true }); });
   function later() { setTimeout(loadGA, 3500); }
